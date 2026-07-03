@@ -1,5 +1,6 @@
 import { message } from 'antd'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AppLayout } from '../../../../app/layout/AppLayout'
 import { EquipmentFilters } from '../../components/EquipmentFilters'
 import { EquipmentFormModal } from '../../components/EquipmentFormModal'
@@ -19,6 +20,7 @@ import type { Equipment, EquipmentStatus, EquipmentType } from '../../types/equi
 import { Container } from './styles'
 
 export function EquipmentPage() {
+  const navigate = useNavigate()
   const [messageApi, contextHolder] = message.useMessage()
 
   // Estados dos filtros. Cada campo da área de filtros controla um estado aqui.
@@ -41,6 +43,10 @@ export function EquipmentPage() {
     setFormMode('edit')
     setEquipmentInForm(equipment)
     setIsFormModalOpen(true)
+  }
+
+  function handleViewEquipment(equipment: Equipment) {
+    navigate(`/equipment/${equipment.id}`)
   }
 
   function handleCloseFormModal() {
@@ -109,6 +115,7 @@ export function EquipmentPage() {
           onChangeStatusEquipment={setEquipmentInStatus}
           onEditEquipment={handleEditEquipment}
           onRemoveEquipment={setEquipmentToRemove}
+          onViewEquipment={handleViewEquipment}
         />
 
         <EquipmentFormModal
